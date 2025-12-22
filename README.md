@@ -8,4 +8,4 @@ cmake ..
 make
 
 # Запустить программу
-./hello_world
+./http_server
