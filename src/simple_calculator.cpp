@@ -111,9 +111,9 @@ RPNCalculator::toRPN(const std::vector<std::unique_ptr<Token>>& tokens) {
     return output;
 }
 
-double RPNCalculator::evaluateRPN(const std::vector<std::unique_ptr<Token>>& rpnTokens) {
+std::string RPNCalculator::evaluateRPN(const std::vector<std::unique_ptr<Token>>& rpnTokens) {
     std::stack<double> values;
-    
+    //std::string result;
     for (const auto& token : rpnTokens) {
         if (isNumber(token)) {
             auto* numToken = dynamic_cast<NumberToken*>(token.get());
@@ -121,7 +121,7 @@ double RPNCalculator::evaluateRPN(const std::vector<std::unique_ptr<Token>>& rpn
         } 
         else if (isOperator(token)) {
             if (values.size() < 2) {
-                throw std::runtime_error("Invalid expression: not enough operands for binary operator");
+                return "Invalid expression: not enough operands for binary operator";
             }
             
             double right = values.top(); values.pop();
@@ -134,7 +134,7 @@ double RPNCalculator::evaluateRPN(const std::vector<std::unique_ptr<Token>>& rpn
         }
         else if (isUnaryOperator(token)) {
             if (values.empty()) {
-                throw std::runtime_error("Invalid expression: no operand for unary operator");
+                return "Invalid expression: no operand for unary operator";
             }
             
             double value = values.top(); values.pop();
@@ -144,20 +144,20 @@ double RPNCalculator::evaluateRPN(const std::vector<std::unique_ptr<Token>>& rpn
             values.push(result);
         }
         else {
-            throw std::runtime_error("Unexpected token in RPN evaluation");
+            return "Unexpected token in RPN evaluation";
         }
     }
     
     if (values.size() != 1) {
-        throw std::runtime_error("Invalid expression: too many values left");
+        return "Invalid expression: too many values left";
     }
     
-    return values.top();
+    return std::to_string(values.top());
 }
 
-double RPNCalculator::evaluateExpression(const std::string& expression) {
-    Parser parser(expression);
-    auto tokens = parser.parse();
-    auto rpnTokens = toRPN(tokens);
-    return evaluateRPN(rpnTokens);
-}
+// double RPNCalculator::evaluateExpression(const std::string& expression) {
+//     Parser parser(expression);
+//     auto tokens = parser.parse();
+//     auto rpnTokens = toRPN(tokens);
+//     return evaluateRPN(rpnTokens);
+// }
