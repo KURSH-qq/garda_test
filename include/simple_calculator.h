@@ -4,6 +4,7 @@
 #include <vector>
 #include <memory>
 #include <stack>
+#include <string>
 
 class RPNCalculator {
 private:
@@ -15,7 +16,7 @@ public:
     static std::vector<std::unique_ptr<Token>> 
     toRPN(const std::vector<std::unique_ptr<Token>>& tokens);
     
-    static double evaluateRPN(const std::vector<std::unique_ptr<Token>>& rpnTokens);
+    static std::string evaluateRPN(const std::vector<std::unique_ptr<Token>>& rpnTokens);
     
     static double evaluateExpression(const std::string& expression);
 };
