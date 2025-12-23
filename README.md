@@ -8,4 +8,4 @@ cmake ..
 make
 
 # Запустить программу
-./http_server
+./calculator
